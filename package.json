@@ -9,14 +9,19 @@
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
+    "@ant-design/icons-vue": "^7.0.1",
     "core-js": "^3.8.3",
     "gh-pages": "^4.0.0",
     "lodash": "^4.17.21",
-    "pinia": "^2.0.28",
+    "lodash-es": "^4.17.23",
+    "pinia": "^3.0.4",
     "vue": "^3.2.13",
-    "vue-router": "^4.0.3"
+    "vue-router": "^5.0.3"
   },
   "devDependencies": {
+    "@types/lodash-es": "^4.17.12",
+    "@types/vue-router": "^2.0.0",
+    "@types/webpack-env": "^1.18.8",
     "@typescript-eslint/eslint-plugin": "^5.4.0",
     "@typescript-eslint/parser": "^5.4.0",
     "@vue/cli-plugin-babel": "~5.0.0",
