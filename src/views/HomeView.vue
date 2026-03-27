@@ -7,12 +7,16 @@
             <li v-for="tab in tabs" :key="tab.id" class="step">
               <div
                 :class="['num', { clicked: tab.id === commonsStore.nowTab }]"
+                @click="changeTab(tab.id)"
               >
-                {{ tab.id }}
+                <div v-if="!commonsStore.completedSteps.includes(tab.id)">
+                  {{ tab.id }}
+                </div>
+                <div v-else>√</div>
               </div>
               <div class="item">
-                <div class="step-nm">{{ tab.step }}</div>
-                <div class="name">{{ tab.name }}</div>
+                <div class="step-nm">{{ t(`steps.step${tab.id}`) }}</div>
+                <div class="name">{{ t(`steps.strp${tab.id}Title`) }}</div>
               </div>
             </li>
           </ul>
@@ -20,17 +24,19 @@
 
         <div class="content">
           <div class="title top-area" v-if="nowContent.title">
-            {{ nowContent.title }}
+            {{ t(`steps.strp${commonsStore.nowTab}Title`) }}
           </div>
           <div class="semi-title" v-if="nowContent.semititle">
-            {{ nowContent.semititle }}
+            {{ t(`steps.strp${commonsStore.nowTab}Semititle`) }}
           </div>
           <div class="forms">
             <!--          STEP 1          -->
             <div v-if="commonsStore.nowTab === '1'">
               <div class="form form-name">
                 <div class="labels">
-                  <label for="name" class="label-name">姓名</label>
+                  <label for="name" class="label-name">{{
+                    t('form.name')
+                  }}</label>
                   <label
                     for="name"
                     v-if="
@@ -38,7 +44,7 @@
                       commonsStore.personalInfo.name !== ''
                     "
                     class="alert"
-                    >此字段为必填项</label
+                    >{{ t('common.required') }}</label
                   >
                 </div>
                 <div class="input-container">
@@ -46,17 +52,22 @@
                     v-model="commonsStore.personalInfo.name"
                     type="text"
                     id="name"
-                    placeholder="例如：张三"
+                    :placeholder="$t('form.namePlaceholder')"
                     :class="[{ error: isNameValid === false }]"
                     required
                   />
-                  <valid-icon v-if="commonsStore.personalInfo.name !== ''" :is-valid="isNameValid" />
+                  <valid-icon
+                    v-if="commonsStore.personalInfo.name !== ''"
+                    :is-valid="isNameValid"
+                  />
                 </div>
               </div>
 
               <div class="form form-email">
                 <div class="labels">
-                  <label for="email" class="label-name">电子邮件地址</label>
+                  <label for="email" class="label-name">{{
+                    $t('form.email')
+                  }}</label>
                   <label
                     for="email"
                     v-if="
@@ -64,7 +75,7 @@
                       commonsStore.personalInfo.email !== ''
                     "
                     class="alert"
-                    >请输入有效的邮箱地址</label
+                    >{{ t('common.invalidEmail') }}</label
                   >
                 </div>
                 <div class="input-container">
@@ -72,17 +83,22 @@
                     v-model="commonsStore.personalInfo.email"
                     type="text"
                     id="email"
-                    placeholder="例如：zhangsan@example.com"
+                    :placeholder="t('form.emailPlaceholder')"
                     :class="[{ error: isEmailValid === false }]"
                     required
                   />
-                  <valid-icon v-if="commonsStore.personalInfo.email !== ''" :is-valid="isEmailValid" />
+                  <valid-icon
+                    v-if="commonsStore.personalInfo.email !== ''"
+                    :is-valid="isEmailValid"
+                  />
                 </div>
               </div>
 
               <div class="form form-phone">
                 <div class="labels">
-                  <label for="phone" class="label-name">电话号码</label>
+                  <label for="phone" class="label-name">{{
+                    t('form.phone')
+                  }}</label>
                   <label
                     for="phone"
                     v-if="
@@ -90,7 +106,7 @@
                       commonsStore.personalInfo.phone !== ''
                     "
                     class="alert"
-                    >请输入有效的手机号格式</label
+                    >{{ $t('common.invalidPhone') }}</label
                   >
                 </div>
                 <div class="input-container">
@@ -98,11 +114,14 @@
                     v-model="commonsStore.personalInfo.phone"
                     type="text"
                     id="phone"
-                    placeholder="例如：138 0000 0000"
+                    :placeholder="$t('form.phonePlaceholder')"
                     :class="[{ error: isPhoneValid === false }]"
                     required
                   />
-                  <valid-icon v-if="commonsStore.personalInfo.phone !== ''" :is-valid="isPhoneValid" />
+                  <valid-icon
+                    v-if="commonsStore.personalInfo.phone !== ''"
+                    :is-valid="isPhoneValid"
+                  />
                 </div>
               </div>
             </div>
@@ -142,7 +161,9 @@
               <!-- toggle -->
               <div class="select-area">
                 <div class="btn-area">
-                  <span :class="['period', { 'm-or-y': !isYearly }]">月度</span>
+                  <span :class="['period', { 'm-or-y': !isYearly }]">{{
+                    $t('form.monthly')
+                  }}</span>
                   <span class="toggle">
                     <input
                       type="checkbox"
@@ -155,7 +176,9 @@
                       <span class="toggle-btn"></span>
                     </label>
                   </span>
-                  <span :class="['period', { 'm-or-y': isYearly }]">年度</span>
+                  <span :class="['period', { 'm-or-y': isYearly }]">{{
+                    $t('form.yearly')
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -209,7 +232,7 @@
                       @click="() => (commonsStore.nowTab = '2')"
                       class="change-plan"
                     >
-                      更改
+                      {{ $t('form.changePlan') }}
                     </div>
                   </div>
                   <div class="plan-cost mg-lft impt-txt">
@@ -235,25 +258,24 @@
               </div>
 
               <div class="total">
-                <span v-if="!isYearly">总计（每月）</span>
-                <span v-if="isYearly">总计（每年）</span>
+                <span v-if="!isYearly">{{ t('form.totalMonthly') }}</span>
+                <span v-if="isYearly">{{ t('form.totalYearly') }}</span>
                 <span class="total-cost mg-lft">{{ totalCost }}</span>
               </div>
             </div>
 
             <!--          Thank you page          -->
             <div v-if="commonsStore.nowTab === '5'">
-              <diV class="appreciate">
+              <div class="appreciate">
                 <img
                   src="@/assets/images/icon-thank-you.svg"
                   class="thankyou-icon"
                 />
-                <div class="thank-you">感谢您的订阅！</div>
+                <div class="thank-you">{{ $t('steps.thankYou') }}</div>
                 <div class="notice">
-                  感谢您确认订阅！我们希望您使用愉快。如果您需要任何支持，请随时发送电子邮件至
-                  support@loremgaming.com 联系我们。
+                  {{ $t('steps.notice') }}
                 </div>
-              </diV>
+              </div>
             </div>
           </div>
           <div
@@ -265,27 +287,28 @@
               @click="goBack"
               v-if="commonsStore.nowTab !== '1'"
             >
-              返回
+              {{ $t('common.back') }}
             </button>
             <button
               class="rgt-btn"
               v-if="commonsStore.nowTab !== '4'"
               @click="onSubmit"
             >
-              下一步
+              {{ $t('common.next') }}
             </button>
             <button
               class="rgt-btn confirm"
               v-else-if="commonsStore.nowTab === '4'"
               @click="onSubmit"
             >
-              确认
+              {{ $t('common.confirm') }}
             </button>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <LanguageSwitcher />
 </template>
 
 <script setup lang="ts">
@@ -305,10 +328,13 @@ import {
 } from '@/utils/validators';
 import debounce from 'lodash-es/debounce';
 import ValidIcon from '@/components/ValidIcon.vue';
+import { t } from '@/utils/i18n';
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue';
+import { useI18n } from 'vue-i18n';
 const tabs = require('@/assets/data/tabs-info.json');
 const content = require('@/assets/data/content.json');
 const items = require('@/assets/data/items.json');
-
+const { locale } = useI18n();
 const commonsStore = useCommonsStore();
 const { saveToLocal } = usePersist(commonsStore, 'formDraft');
 commonsStore.$subscribe((mutation, state) => {
@@ -324,17 +350,16 @@ onMounted(() => {
     commonsStore.addons = savedData.addons;
   }
 });
-//left nav
 
+// 现在显示的内容
 let nowContent: Ref<IContent> = ref({
   id: '',
   title: '',
   semititle: '',
 });
-
+// 切换tab内容
 const setTabContent = (tabId: string) => {
   commonsStore.setTabActive(tabId);
-
   content.forEach((item: IContent) => {
     if (item.id === commonsStore.nowTab) {
       nowContent.value = item;
@@ -343,20 +368,18 @@ const setTabContent = (tabId: string) => {
 };
 
 const onSubmit = (): void => {
-  if (
-    (commonsStore.nowTab === '1' && validators()) ||
-    commonsStore.nowTab === '2' ||
-    commonsStore.nowTab === '3' ||
-    commonsStore.nowTab === '4'
-  ) {
+  if (isStepComplete.value) {
     if (commonsStore.nowTab === '4') {
       localStorage.removeItem('formDraft');
       // 可选：重置表单数据
       commonsStore.personalInfo = { name: '', email: '', phone: '' };
       commonsStore.plan = '';
       commonsStore.addons = [];
+      commonsStore.completedSteps = [];
     }
     setTabContent(String(Number(commonsStore.nowTab) + 1));
+  } else {
+    alert(t('common.incompleteForm'));
   }
 };
 
@@ -365,9 +388,7 @@ const goBack = (): void => {
 };
 
 // step2
-
 const isYearly: Ref<boolean> = ref(false);
-
 const setOptions = () => {
   isYearly.value = !isYearly.value;
 };
@@ -414,8 +435,39 @@ watch(
   }
 );
 
-// validation check
-
+const changeTab = (tabId: string) => {
+  if (commonsStore.completedSteps.includes(tabId)) {
+    setTabContent(tabId);
+  } else {
+    alert(t('common.completeCurrentStep'));
+  }
+};
+// 检查当前步骤是否完成
+const isStepComplete = computed(() => {
+  switch (commonsStore.nowTab) {
+    case '1':
+      const isStep1Complete =
+        isNameValid.value && isEmailValid.value && isPhoneValid.value;
+      if (isStep1Complete) {
+        commonsStore.setCompletedStep('1');
+      }
+      return isStep1Complete;
+    case '2':
+      const isStep2Complete = !!commonsStore.plan;
+      if (isStep2Complete) {
+        commonsStore.setCompletedStep('2');
+      }
+      return isStep2Complete;
+    case '3':
+      commonsStore.setCompletedStep('3');
+      return true;
+    case '4':
+      commonsStore.setCompletedStep('4');
+      return true;
+    default:
+      return false;
+  }
+});
 // step1
 const rawValidation = ref({
   name: true,
@@ -432,21 +484,16 @@ const debouncedValidate = debounce(() => {
   };
 }, 300);
 watch(
-  () => commonsStore.personalInfo,
+  [() => commonsStore.personalInfo, () => locale.value],
   () => {
     debouncedValidate();
   },
   { deep: true }
 );
-
 // 使用 computed 缓存验证结果
 const isNameValid = computed(() => rawValidation.value.name);
 const isEmailValid = computed(() => rawValidation.value.email);
 const isPhoneValid = computed(() => rawValidation.value.phone);
-
-const validators = () => {
-  return isNameValid.value && isEmailValid.value && isPhoneValid.value;
-};
 
 setTabContent('1');
 onUnmounted(() => {
@@ -458,5 +505,4 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
 }
-
 </style>

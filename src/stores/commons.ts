@@ -12,6 +12,7 @@ export const useCommonsStore = defineStore('commonsStore', {
     plan: '1' as string,
     addons: [] as Array<IStep3>,
     savedAt: null as number | null,
+    completedSteps: [] as Array<string>,
   }),
   actions: {
     setTabActive(tabId: string) {
@@ -29,6 +30,9 @@ export const useCommonsStore = defineStore('commonsStore', {
     },
     setSavedAt() {
       this.savedAt = Date.now();
+    },
+    setCompletedStep(stepId: string) {
+      this.completedSteps.push(stepId);
     },
   },
 });
